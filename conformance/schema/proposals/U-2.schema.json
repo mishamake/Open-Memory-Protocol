@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ompi:conformance:v0.6:proposal:U-2",
+  "title": "Proposed U-2 (3.1.4): evidence entry shape",
+  "description": "Overlay. An evidence object has ref, relation (observed|stated|inferred|derived), dangling, at, and optional version/origin; ref MAY be omitted only when dangling is true.",
+  "x-sections": { "evidence": "3.1.4 Proposed (U-2)" },
+  "properties": {
+    "evidence": {
+      "type": "array",
+      "items": {
+        "if": { "type": "object" },
+        "then": {
+          "properties": {
+            "ref": { "type": "string", "minLength": 1 },
+            "relation": { "enum": ["observed", "stated", "inferred", "derived"] },
+            "dangling": { "type": "boolean" },
+            "at": { "type": "string" }
+          },
+          "anyOf": [
+            { "required": ["ref"] },
+            { "required": ["dangling"], "properties": { "dangling": { "const": true } } }
+          ]
+        }
+      }
+    }
+  }
+}

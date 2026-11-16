@@ -1,0 +1,4 @@
+[
+  { "identifier": "caf\u00e9.md", "media_type": "text/markdown", "created_at": "2026-10-14T00:00:00Z", "body": "Composed (NFC)." },
+  { "identifier": "cafe\u0301.md", "media_type": "text/markdown", "created_at": "2026-10-14T00:00:00Z", "body": "Decomposed (NFD): looks the same, different code points." }
+]

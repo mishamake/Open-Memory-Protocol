@@ -1,0 +1,1 @@
+{ "identifier": "dangling-1", "media_type": "text/markdown", "created_at": "2026-10-14T00:00:00Z", "body": "Rests on a page that may not travel.", "evidence": [ { "ref": "https://wiki.example.com/team/process", "relation": "observed", "dangling": true }, "said at the planning meeting" ], "links": [ { "target": "not-in-this-export", "rel": "relates_to", "dangling": true } ] }

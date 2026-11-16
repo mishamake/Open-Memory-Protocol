@@ -1,0 +1,1 @@
+{ "identifier": "ext-1", "media_type": "text/markdown", "created_at": "2026-10-14T00:00:00Z", "body": "Carries fields the draft does not define.", "vendor.score": 0.42, "vendor.attributes": { "nested": { "kept": true } }, "provenance": [ { "id": "agent:a", "kind": "agent", "vendor.session": "s-1" } ] }

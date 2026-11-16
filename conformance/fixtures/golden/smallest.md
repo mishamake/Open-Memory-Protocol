@@ -1,0 +1,7 @@
+---
+identifier: MEMORY.md
+media_type: text/markdown
+created_at: 2026-10-14T00:00:00Z
+---
+
+The user prefers concise answers.

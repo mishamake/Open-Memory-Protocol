@@ -1,0 +1,1 @@
+{ "identifier": "forgotten-3", "media_type": "text/plain", "created_at": "2026-09-01T00:00:00Z", "tombstone": true, "forgotten_at": "2026-11-01T00:00:00Z", "reason": "user asked us to remove the address", "provenance": [ { "id": "user:ops", "kind": "human", "contribution": "forgot" } ], "body": "" }

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ompi:conformance:v0.6:memory-object:audit",
+  "title": "OMP memory object, editors' draft v0.6, audit profile (per-record items)",
+  "description": "Per-record items of the audit profile (3.7): provenance with at least one kind: human (3.1.3), checksum and version (1.3), evidence on derived memories (3.1.4). History, lifecycle and forget items are store behaviour and cannot be checked on one record.",
+  "x-sections": {
+    "(record)": "3.7 audit profile",
+    "provenance": "3.1.3 (MUST carry at least one kind: human)",
+    "checksum": "1.3 audit-required", "version": "1.3 audit-required",
+    "evidence": "3.1.4 (audit-required when derived)"
+  },
+  "allOf": [
+    { "$ref": "urn:ompi:conformance:v0.6:memory-object:minimal" },
+    {
+      "required": ["provenance", "checksum", "version"],
+      "properties": {
+        "provenance": {
+          "type": "array",
+          "contains": { "type": "object", "properties": { "kind": { "const": "human" } }, "required": ["kind"] }
+        }
+      }
+    },
+    {
+      "$comment": "3.1.4 / 1.3: evidence is audit-required when the memory is derived from other memories. Base text names derived_from as a link rel (3.2); that is the derivation signal used here. U-2 would add evidence relation derived/inferred.",
+      "if": {
+        "properties": { "links": { "contains": { "type": "object", "properties": { "rel": { "const": "derived_from" } }, "required": ["rel"] } } },
+        "required": ["links"]
+      },
+      "then": { "required": ["evidence"], "properties": { "evidence": { "minItems": 1 } } }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ompi:conformance:v0.6:proposal:I-4",
+  "title": "Proposed I-4 (3.3.2): version is a scalar",
+  "description": "Overlay. version MUST be an integer or a string; the {value, comparator} object form is withdrawn and a memory MUST NOT carry a comparator of its own.",
+  "x-sections": { "version": "3.3.2 Proposed (I-4)" },
+  "properties": { "version": { "type": ["integer", "string"] } }
+}

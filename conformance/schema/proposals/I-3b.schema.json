@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ompi:conformance:v0.6:proposal:I-3b",
+  "title": "Proposed I-3b (3.1.3): accountable marker",
+  "description": "Overlay. accountable is a boolean, and only a kind: human entry MAY carry it. (The audit rule 'more than one human entry MUST mark one accountable' is checked by the runner with --profile audit.)",
+  "x-sections": { "provenance": "3.1.3 Proposed (I-3b)" },
+  "properties": {
+    "provenance": {
+      "type": "array",
+      "items": {
+        "properties": { "accountable": { "type": "boolean" } },
+        "if": { "required": ["accountable"] },
+        "then": { "properties": { "kind": { "const": "human" } } }
+      }
+    }
+  }
+}

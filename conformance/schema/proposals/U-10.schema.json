@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ompi:conformance:v0.6:proposal:U-10",
+  "title": "Proposed U-10 (3.3.6): tombstone shape",
+  "description": "Overlay, applied only to records with tombstone: true. Empty body under text/plain, forgotten_at, reason from a closed list, provenance with contribution: forgot, and no field that restates the content.",
+  "x-sections": { "(record)": "3.3.6 Proposed (U-10)", "body": "3.3.6 Proposed (U-10)", "reason": "3.3.6 Proposed (U-10)", "provenance": "3.3.6 Proposed (U-10)" },
+  "if": { "required": ["tombstone"], "properties": { "tombstone": { "const": true } } },
+  "then": {
+    "required": ["forgotten_at", "reason", "provenance"],
+    "properties": {
+      "body": { "const": "" },
+      "media_type": { "const": "text/plain" },
+      "forgotten_at": { "type": "string" },
+      "reason": { "enum": ["user_request", "legal", "retention_expiry", "error"] },
+      "provenance": { "type": "array", "contains": { "properties": { "contribution": { "const": "forgot" } }, "required": ["contribution"] } }
+    },
+    "not": { "anyOf": [ { "required": ["title"] }, { "required": ["tags"] }, { "required": ["evidence"] } ] }
+  }
+}

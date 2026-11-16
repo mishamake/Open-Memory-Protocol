@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ompi:conformance:v0.6:proposal:I-17",
+  "title": "Proposed I-17 (1.1): body encoding and by-reference bodies",
+  "description": "Overlay. body is always a string; body_encoding, when present, is base64; body_uri is a string; a stub with body_uri keeps the content's own media_type.",
+  "x-sections": { "body_encoding": "1.1 Proposed (I-17)", "body_uri": "1.1 Proposed (I-17)" },
+  "properties": {
+    "body": { "type": "string" },
+    "body_encoding": { "const": "base64" },
+    "body_uri": { "type": "string", "minLength": 1 }
+  },
+  "dependentSchemas": {
+    "body_encoding": { "properties": { "body": { "pattern": "^[A-Za-z0-9+/]*={0,2}$" } } }
+  }
+}
